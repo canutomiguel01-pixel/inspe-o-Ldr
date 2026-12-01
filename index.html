@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Inspeção de Qualidade por Luz – Projeto Integrador</title>
-<meta name="description" content="Protótipo com Arduino, sensor LDR, LEDs e display LCD que classifica peças pela luz que as atravessa. Projeto Integrador – Tecnólogo em Automação Industrial, Faculdade SENAI-SP.">
+<meta name="description" content="Protótipo com Arduino, sensor LDR, LEDs e display LCD que classifica peças pela luz que as atravessa. Projeto Integrador – Tecnólogo em Automação Industrial, Centro Universitário UNISENAI-SP.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=VT323&display=swap" rel="stylesheet">
@@ -24,8 +24,8 @@
   <h1>Inspeção de qualidade por luz com sensor LDR</h1>
   <p class="lead">Um protótipo com Arduino que mede quanta luz atravessa cada peça na esteira e decide sozinho: aprovada, em alerta ou reprovada.</p>
   <div class="equipe">
-    <div><b>Equipe</b>André Perinotti da Cruz · Miguel Canuto Santana · Samuel Oliveira Lopes</div>
-    <div><b>Instituição</b>Faculdade SENAI-SP – Campus Almirante Tamandaré, São Bernardo do Campo · 2026</div>
+    <div><b>Equipe</b>André Perinotti da Cruz · Miguel Canuto Santana · Samuel Souza Silva</div>
+    <div><b>Instituição</b>Centro Universitário UNISENAI-SP – Campus Almirante Tamandaré - SBC · 2026</div>
   </div>
 </div>
 
@@ -57,7 +57,7 @@
       <tr><th>Luz captada</th><th>Status</th><th>LED</th><th>Exemplo de peça</th></tr>
       <tr><td>60% ou mais</td><td><b>APROVADO</b></td><td><span class="dot" style="background:#2e9e4f"></span>Verde</td><td>Frasco limpo, transparente</td></tr>
       <tr><td>35% a 59%</td><td><b>ALERTA</b></td><td><span class="dot" style="background:#f4c20d"></span>Amarelo</td><td>Líquido turvo, rótulo fora do lugar</td></tr>
-      <tr><td>Abaixo de 35%</td><td><b>REPROVADO</b></td><td><span class="dot" style="background:#2f80ff"></span>Azul</td><td>Frasco opaco ou obstruído</td></tr>
+      <tr><td>Abaixo de 35%</td><td><b>REPROVADO</b></td><td><span class="dot" style="background:#e5322d"></span>Vermelho</td><td>Frasco opaco ou obstruído</td></tr>
     </table>
   </div>
 </div></section>
@@ -100,7 +100,7 @@ OK:0 AL:0 RP:0  </div></div>
       <div class="leds">
         <div class="led" id="l1" style="--c:#2e9e4f"><i style="background:#2e9e4f"></i>Aprovado</div>
         <div class="led" id="l2" style="--c:#f4c20d"><i style="background:#f4c20d"></i>Alerta</div>
-        <div class="led" id="l3" style="--c:#2f80ff"><i style="background:#2f80ff"></i>Reprovado</div>
+        <div class="led" id="l3" style="--c:#e5322d"><i style="background:#e5322d"></i>Reprovado</div>
       </div>
     </div>
     <div class="card"><h3>Luz captada pelo LDR</h3>
@@ -131,7 +131,7 @@ OK:0 AL:0 RP:0  </div></div>
         <li>Arduino UNO e cabo USB / powerbank</li>
         <li>Protoboard e fios jumper</li>
         <li>Sensor LDR + resistor de 10 kΩ</li>
-        <li>3 LEDs (verde, amarelo, azul) + resistores de 220 Ω</li>
+        <li>3 LEDs (verde, amarelo, vermelho) + resistores de 220 Ω</li>
         <li>Display LCD 16x2 com módulo I2C</li>
         <li>Lanterna (luz fixa) e frascos de teste</li>
       </ul>
@@ -142,7 +142,7 @@ OK:0 AL:0 RP:0  </div></div>
         <tr><td>LDR (divisor de tensão)</td><td>A0</td></tr>
         <tr><td><span class="dot" style="background:#2e9e4f"></span>LED verde</td><td>11</td></tr>
         <tr><td><span class="dot" style="background:#f4c20d"></span>LED amarelo</td><td>12</td></tr>
-        <tr><td><span class="dot" style="background:#2f80ff"></span>LED azul</td><td>13</td></tr>
+        <tr><td><span class="dot" style="background:#e5322d"></span>LED vermelho</td><td>13</td></tr>
         <tr><td>LCD I2C (SDA / SCL)</td><td>A4 / A5</td></tr>
       </table>
     </div>
@@ -161,7 +161,7 @@ OK:0 AL:0 RP:0  </div></div>
 LiquidCrystal_I2C lcd(0x27, 16, 2);
 
 // Mesmos pinos da montagem atual
-#define LED_AZUL     13   // REPROVADO
+#define LED_VERMELHO 13   // REPROVADO
 #define LED_AMARELO  12   // ALERTA
 #define LED_VERDE    11   // APROVADO
 #define LDR A0
@@ -178,7 +178,7 @@ int aprovados = 0, alertas = 0, reprovados = 0;
 
 void setup() {
   Serial.begin(9600);
-  pinMode(LED_AZUL, OUTPUT);
+  pinMode(LED_VERMELHO, OUTPUT);
   pinMode(LED_AMARELO, OUTPUT);
   pinMode(LED_VERDE, OUTPUT);
   lcd.init();
@@ -210,7 +210,7 @@ int classifica(int p) {
 void acende(int s) {
   digitalWrite(LED_VERDE,   s == 1);
   digitalWrite(LED_AMARELO, s == 2);
-  digitalWrite(LED_AZUL,    s == 3);
+  digitalWrite(LED_VERMELHO, s == 3);
 }
 
 void loop() {
@@ -275,8 +275,8 @@ void loop() {
 <section id="equipe"><div class="wrap">
   <p class="num">07</p>
   <h2>Equipe e referências</h2>
-  <p><b>André Perinotti da Cruz · Miguel Canuto Santana · Samuel Oliveira Lopes</b><br>
-  <span class="muted">Tecnólogo em Automação Industrial – Faculdade SENAI-SP – Campus Almirante Tamandaré, São Bernardo do Campo, 2026.</span></p>
+  <p><b>André Perinotti da Cruz · Miguel Canuto Santana · Samuel Souza Silva</b><br>
+  <span class="muted">Tecnólogo em Automação Industrial – Centro Universitário UNISENAI-SP – Campus Almirante Tamandaré - SBC, 2026.</span></p>
   <div class="refs" style="margin-top:20px">
     <p>ANTHROPIC. <b>Claude (Opus 5.5)</b>. [Modelo de linguagem de inteligência artificial]. 2026. Disponível em: https://claude.ai. Acesso em: 1 dez. 2026.</p>
     <p>ARDUINO. <b>LiquidCrystal I2C</b>. Arduino Reference, [s.d.]. Disponível em: <a href="https://reference.arduino.cc/reference/en/libraries/liquidcrystal-i2c">reference.arduino.cc</a>. Acesso em: 23 nov. 2026.</p>
@@ -285,7 +285,7 @@ void loop() {
 </div></section>
 </main>
 
-<footer><div class="wrap">Projeto Integrador · Tecnólogo em Automação Industrial · Faculdade SENAI-SP – Campus Almirante Tamandaré · 2026</div></footer>
+<footer><div class="wrap">Projeto Integrador · Tecnólogo em Automação Industrial · Centro Universitário UNISENAI-SP – Campus Almirante Tamandaré - SBC · 2026</div></footer>
 
 <script src="app.js"></script>
 </body>
