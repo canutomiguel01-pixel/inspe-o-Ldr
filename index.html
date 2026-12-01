@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inspeção de Qualidade por Luz – Projeto Integrador</title>
+<meta name="description" content="Protótipo com Arduino, sensor LDR, LEDs e display LCD que classifica peças pela luz que as atravessa. Projeto Integrador – Tecnólogo em Automação Industrial, Faculdade SENAI-SP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="marca" href="#inicio">Inspeção <span>por luz</span></a>
+  <nav aria-label="Seções">
+    <a href="#problema">Problema</a><a href="#funcionamento">Funcionamento</a><a href="#simulador">Simulador</a><a href="#prototipo">Protótipo</a><a href="#codigo">Código</a><a href="#industria">Indústria</a><a href="#equipe">Equipe</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="wrap hero" id="inicio">
+  <p class="kicker">Projeto Integrador · Tecnólogo em Automação Industrial</p>
+  <h1>Inspeção de qualidade por luz com sensor LDR</h1>
+  <p class="lead">Um protótipo com Arduino que mede quanta luz atravessa cada peça na esteira e decide sozinho: aprovada, em alerta ou reprovada.</p>
+  <div class="equipe">
+    <div><b>Equipe</b>André Perinotti da Cruz · Miguel Canuto Santana · Samuel Oliveira Lopes</div>
+    <div><b>Instituição</b>Faculdade SENAI-SP – Campus Almirante Tamandaré, São Bernardo do Campo · 2026</div>
+  </div>
+</div>
+
+<section id="problema"><div class="wrap grid2">
+  <div>
+    <p class="num">01</p>
+    <h2>A situação-problema</h2>
+    <p>Na indústria, a inspeção visual manual de peças em esteiras está sujeita a falhas humanas, fadiga e baixa produtividade. Um operador olhando frascos durante horas deixa passar defeitos.</p>
+    <p>Este projeto investigou como a leitura de luz pode automatizar o controle de qualidade. Uma peça transparente, turva ou com obstrução deixa passar quantidades diferentes de luz, e essa diferença permite classificar o produto.</p>
+  </div>
+  <div class="card">
+    <h3>Objetivo</h3>
+    <p style="margin:0">Desenvolver um ponto de inspeção com Arduino e sensor LDR que classifique peças automaticamente como <b>aprovadas</b>, em <b>alerta</b> ou <b>reprovadas</b>, de acordo com a luz que as atravessa, mostrando o resultado em LEDs e num display LCD.</p>
+  </div>
+</div></section>
+
+<section id="funcionamento"><div class="wrap">
+  <p class="num">02</p>
+  <h2>Como funciona</h2>
+  <p class="muted">O LDR é um resistor que muda de valor com a luz. Ligado em série com um resistor de 10 kΩ, ele forma um divisor de tensão na entrada analógica A0 do Arduino UNO, que lê um valor de 0 a 1023.</p>
+  <div class="steps">
+    <div class="card"><strong>Luz fixa</strong><p>Uma lanterna aponta para o LDR. Ao ligar, o Arduino mede essa luz sem peça e a adota como 100%.</p></div>
+    <div class="card"><strong>A peça passa</strong><p>O frasco passa entre a luz e o sensor e bloqueia parte da luz.</p></div>
+    <div class="card"><strong>O Arduino compara</strong><p>Calcula a porcentagem de luz captada e compara com as faixas de tolerância.</p></div>
+    <div class="card"><strong>Resultado</strong><p>Acende o LED do status e mostra a % e o resultado no display. Ao sair, a peça é contada.</p></div>
+  </div>
+  <div class="tabela" style="margin-top:22px">
+    <table>
+      <tr><th>Luz captada</th><th>Status</th><th>LED</th><th>Exemplo de peça</th></tr>
+      <tr><td>60% ou mais</td><td><b>APROVADO</b></td><td><span class="dot" style="background:#2e9e4f"></span>Verde</td><td>Frasco limpo, transparente</td></tr>
+      <tr><td>35% a 59%</td><td><b>ALERTA</b></td><td><span class="dot" style="background:#f4c20d"></span>Amarelo</td><td>Líquido turvo, rótulo fora do lugar</td></tr>
+      <tr><td>Abaixo de 35%</td><td><b>REPROVADO</b></td><td><span class="dot" style="background:#2f80ff"></span>Azul</td><td>Frasco opaco ou obstruído</td></tr>
+    </table>
+  </div>
+</div></section>
+
+<section id="simulador"><div class="wrap">
+  <p class="num">03</p>
+  <h2>Simulador da esteira</h2>
+  <p class="muted">A mesma lógica do código do Arduino, rodando no navegador. Frascos limpos, turvos e opacos passam pela luz; o reprovado cai no descarte.</p>
+  <div class="scene">
+    <svg id="cena" viewBox="0 0 1000 430" role="img" aria-label="Animação da esteira de inspeção">
+      <defs>
+        <linearGradient id="feixe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0" stop-opacity=".9"/><stop offset="1" stop-color="#fff3b0" stop-opacity=".15"/></linearGradient>
+        <linearGradient id="vidro" x1="0" x2="1"><stop offset="0" stop-color="#cfe8f3" stop-opacity=".55"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".2"/><stop offset="1" stop-color="#a9cfe0" stop-opacity=".55"/></linearGradient>
+        <pattern id="lona" width="28" height="22" patternUnits="userSpaceOnUse"><rect width="28" height="22" fill="#2b2b2b"/><rect x="0" y="0" width="3" height="22" fill="#3a3a3a"/></pattern>
+      </defs>
+      <rect x="470" y="22" width="60" height="44" rx="8" fill="#3b3b3b"/>
+      <rect x="478" y="62" width="44" height="10" rx="3" fill="#888"/>
+      <text x="545" y="50" font-size="15" fill="currentColor" font-weight="600">Lanterna</text>
+      <polygon id="raio" points="482,72 518,72 528,262 472,262" fill="url(#feixe)"/>
+      <g id="frascos"></g>
+      <rect x="0" y="262" width="1000" height="22" fill="url(#lona)"/>
+      <g id="rolos"></g>
+      <rect x="486" y="262" width="28" height="22" fill="#fff3b0" opacity=".5"/>
+      <circle cx="500" cy="300" r="12" fill="#c98b5a" stroke="#7a4a22" stroke-width="2"/>
+      <path d="M492 296h16M492 300h16M492 304h16" stroke="#5a2e0e" stroke-width="1.6"/>
+      <text x="520" y="306" font-size="15" fill="currentColor" font-weight="600">LDR</text>
+      <rect id="comporta" x="735" y="262" width="70" height="22" fill="#c8102e"/>
+      <text x="770" y="330" font-size="13" text-anchor="middle" fill="currentColor">comporta de descarte</text>
+      <rect x="705" y="340" width="130" height="80" rx="6" fill="none" stroke="#c8102e" stroke-width="3"/>
+      <text x="770" y="412" font-size="14" text-anchor="middle" fill="#c8102e" font-weight="800">REPROVADOS</text>
+      <rect x="880" y="60" width="115" height="202" rx="6" fill="none" stroke="#2e9e4f" stroke-width="3"/>
+      <text x="937" y="52" font-size="14" text-anchor="middle" fill="#2e9e4f" font-weight="800">SEGUEM</text>
+      <text x="20" y="310" font-size="14" fill="currentColor" opacity=".7">entrada →</text>
+    </svg>
+  </div>
+  <div class="painel">
+    <div class="card"><h3>Display LCD 16x2</h3><div class="lcd" id="lcd">Luz captada:100%
+OK:0 AL:0 RP:0  </div></div>
+    <div class="card"><h3>LEDs de status</h3>
+      <div class="leds">
+        <div class="led" id="l1" style="--c:#2e9e4f"><i style="background:#2e9e4f"></i>Aprovado</div>
+        <div class="led" id="l2" style="--c:#f4c20d"><i style="background:#f4c20d"></i>Alerta</div>
+        <div class="led" id="l3" style="--c:#2f80ff"><i style="background:#2f80ff"></i>Reprovado</div>
+      </div>
+    </div>
+    <div class="card"><h3>Luz captada pelo LDR</h3>
+      <div class="big" id="valor">100%</div>
+      <div class="barra"><b id="barra"></b></div>
+      <div style="font-size:13px;color:var(--soft)">100% = sem peça</div>
+    </div>
+  </div>
+  <div class="ctrl">
+    <button class="pri" id="play">Pausar</button>
+    <button id="zerar">Zerar contadores</button>
+  </div>
+</div></section>
+
+<section id="prototipo"><div class="wrap grid2">
+  <div>
+    <p class="num">04</p>
+    <h2>O protótipo</h2>
+    <figure>
+      <img src="foto.jpg" onerror="this.closest('figure').remove()" alt="Protótipo montado: Arduino UNO, protoboard com LDR e LEDs e display LCD dentro da caixa impressa em 3D" width="626" height="390" loading="lazy">
+      <figcaption>Arduino UNO, protoboard, LDR, LEDs e display LCD I2C montados na caixa impressa em 3D.</figcaption>
+    </figure>
+  </div>
+  <div>
+    <div class="card" style="margin-bottom:14px">
+      <h3>Materiais</h3>
+      <ul class="lista">
+        <li>Arduino UNO e cabo USB / powerbank</li>
+        <li>Protoboard e fios jumper</li>
+        <li>Sensor LDR + resistor de 10 kΩ</li>
+        <li>3 LEDs (verde, amarelo, azul) + resistores de 220 Ω</li>
+        <li>Display LCD 16x2 com módulo I2C</li>
+        <li>Lanterna (luz fixa) e frascos de teste</li>
+      </ul>
+    </div>
+    <div class="tabela">
+      <table>
+        <tr><th>Componente</th><th>Pino do Arduino</th></tr>
+        <tr><td>LDR (divisor de tensão)</td><td>A0</td></tr>
+        <tr><td><span class="dot" style="background:#2e9e4f"></span>LED verde</td><td>11</td></tr>
+        <tr><td><span class="dot" style="background:#f4c20d"></span>LED amarelo</td><td>12</td></tr>
+        <tr><td><span class="dot" style="background:#2f80ff"></span>LED azul</td><td>13</td></tr>
+        <tr><td>LCD I2C (SDA / SCL)</td><td>A4 / A5</td></tr>
+      </table>
+    </div>
+  </div>
+</div></section>
+
+<section id="codigo"><div class="wrap">
+  <p class="num">05</p>
+  <h2>A programação</h2>
+  <p class="muted">Ao ligar, o Arduino faz a média de 20 leituras sem peça e usa como referência (100%). Depois, a cada 150 ms, calcula a porcentagem de luz, classifica e atualiza LEDs e display. Quando a peça sai, ela é contada pelo pior ponto da passagem.</p>
+  <div class="code">
+    <button id="copiar" type="button">Copiar</button>
+    <pre id="fonte"><code>#include &lt;Wire.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+// Mesmos pinos da montagem atual
+#define LED_AZUL     13   // REPROVADO
+#define LED_AMARELO  12   // ALERTA
+#define LED_VERDE    11   // APROVADO
+#define LDR A0
+
+// Faixas de luz captada (% da luz sem peca)
+int semPeca      = 90;  // acima disso: nao tem peca
+int limiteOK     = 60;  // 60 a 89%  -&gt; APROVADO
+int limiteAlerta = 35;  // 35 a 59%  -&gt; ALERTA
+                        // abaixo de 35% -&gt; REPROVADO
+int referencia = 0;
+int menorLuz = 100;
+bool temPeca = false;
+int aprovados = 0, alertas = 0, reprovados = 0;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(LED_AZUL, OUTPUT);
+  pinMode(LED_AMARELO, OUTPUT);
+  pinMode(LED_VERDE, OUTPUT);
+  lcd.init();
+  lcd.backlight();
+  lcd.setCursor(0, 0); lcd.print(&quot;Inspecao por luz&quot;);
+  lcd.setCursor(0, 1); lcd.print(&quot;Calibrando...   &quot;);
+
+  // Calibra com a lanterna LIGADA e SEM peca
+  long soma = 0;
+  for (int i = 0; i &lt; 20; i++) {
+    soma += analogRead(LDR);
+    delay(50);
+  }
+  referencia = soma / 20;
+  if (referencia &lt; 50) referencia = 50;
+
+  lcd.setCursor(0, 1); lcd.print(&quot;Ref: &quot;);
+  lcd.print(referencia); lcd.print(&quot;        &quot;);
+  delay(1500);
+  lcd.clear();
+}
+
+int classifica(int p) {
+  if (p &gt;= limiteOK) return 1;      // aprovado
+  if (p &gt;= limiteAlerta) return 2;  // alerta
+  return 3;                         // reprovado
+}
+
+void acende(int s) {
+  digitalWrite(LED_VERDE,   s == 1);
+  digitalWrite(LED_AMARELO, s == 2);
+  digitalWrite(LED_AZUL,    s == 3);
+}
+
+void loop() {
+  int luz = analogRead(LDR);
+  int pct = (long)luz * 100 / referencia;
+  pct = constrain(pct, 0, 100);
+
+  Serial.print(luz); Serial.print(&quot;  &quot;);
+  Serial.print(pct); Serial.println(&quot;%&quot;);
+
+  lcd.setCursor(0, 0);
+  lcd.print(&quot;Luz captada:&quot;);
+  if (pct &lt; 100) lcd.print(&quot; &quot;);
+  if (pct &lt; 10)  lcd.print(&quot; &quot;);
+  lcd.print(pct); lcd.print(&quot;%&quot;);
+
+  if (pct &lt; semPeca) {
+    temPeca = true;
+    if (pct &lt; menorLuz) menorLuz = pct;
+    int s = classifica(pct);
+    acende(s);
+    lcd.setCursor(0, 1);
+    if (s == 1)      lcd.print(&quot;STATUS:APROVADO &quot;);
+    else if (s == 2) lcd.print(&quot;STATUS:ALERTA   &quot;);
+    else             lcd.print(&quot;STATUS:REPROVADO&quot;);
+  } else {
+    if (temPeca) {   // peca saiu: conta pelo pior ponto
+      int s = classifica(menorLuz);
+      if (s == 1) aprovados++;
+      else if (s == 2) alertas++;
+      else reprovados++;
+      temPeca = false;
+      menorLuz = 100;
+    }
+    acende(0);
+    lcd.setCursor(0, 1);
+    lcd.print(&quot;OK:&quot;); lcd.print(aprovados);
+    lcd.print(&quot; AL:&quot;); lcd.print(alertas);
+    lcd.print(&quot; RP:&quot;); lcd.print(reprovados);
+    lcd.print(&quot;      &quot;);
+  }
+  delay(150);
+}</code></pre>
+  </div>
+  <p class="aviso">Biblioteca usada: <b>LiquidCrystal I2C</b> (Frank de Brabander), endereço 0x27. Para calibrar, ligue a lanterna antes de apertar reset, sem peça na frente.</p>
+</div></section>
+
+<section id="industria"><div class="wrap grid2">
+  <div>
+    <p class="num">06</p>
+    <h2>Do protótipo à indústria</h2>
+    <p>Neste protótipo didático, o LDR foi usado como prova de conceito de baixo custo para demonstrar o princípio físico da inspeção por transmitância de luz.</p>
+    <p>Em uma linha de produção real de alta velocidade, a mesma lógica seria aplicada substituindo o LDR por fotodiodos, sensores fotoelétricos industriais ou câmeras de visão computacional, e a comporta de descarte seria acionada por um atuador pneumático ou um desviador.</p>
+  </div>
+  <div class="card">
+    <h3>Resultados e conclusão</h3>
+    <p>O protótipo classificou as peças em tempo real pela luz captada, acendendo o LED de status correspondente e exibindo a porcentagem e o resultado no display.</p>
+    <p style="margin:0">A leitura de luz se mostrou uma solução simples e de baixo custo para automatizar a inspeção de qualidade, reduzindo a dependência da inspeção visual manual.</p>
+  </div>
+</div></section>
+
+<section id="equipe"><div class="wrap">
+  <p class="num">07</p>
+  <h2>Equipe e referências</h2>
+  <p><b>André Perinotti da Cruz · Miguel Canuto Santana · Samuel Oliveira Lopes</b><br>
+  <span class="muted">Tecnólogo em Automação Industrial – Faculdade SENAI-SP – Campus Almirante Tamandaré, São Bernardo do Campo, 2026.</span></p>
+  <div class="refs" style="margin-top:20px">
+    <p>ANTHROPIC. <b>Claude (Opus 5.5)</b>. [Modelo de linguagem de inteligência artificial]. 2026. Disponível em: https://claude.ai. Acesso em: 1 dez. 2026.</p>
+    <p>ARDUINO. <b>LiquidCrystal I2C</b>. Arduino Reference, [s.d.]. Disponível em: <a href="https://reference.arduino.cc/reference/en/libraries/liquidcrystal-i2c">reference.arduino.cc</a>. Acesso em: 23 nov. 2026.</p>
+    <p>NAJAD. <b>LDR with Arduino</b>. Hackster.io, [s.d.]. Disponível em: <a href="https://www.hackster.io/najad/ldr-with-arduino-51d709">hackster.io</a>. Acesso em: 27 nov. 2026.</p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Projeto Integrador · Tecnólogo em Automação Industrial · Faculdade SENAI-SP – Campus Almirante Tamandaré · 2026</div></footer>
+
+<script src="app.js"></script>
+</body>
+</html>
